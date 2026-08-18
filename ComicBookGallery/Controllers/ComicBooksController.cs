@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -11,7 +11,10 @@ namespace ComicBookGallery.Controllers
         public ActionResult Detail()
         {
             /*//Redirect Result = Action Content Type
-            if (DateTime.Today.DayOfWeek == DayOfWeek.Wednesday) {
+            // Cloud-ready: replaced DateTime.Today with DateTimeOffset.UtcNow.
+            // Convert to local time only at the presentation layer using TimeZoneInfo.ConvertTimeFromUtc.
+            // Store user/tenant timezone preferences in Azure SQL Database or Cosmos DB.
+            if (TimeZoneInfo.ConvertTimeFromUtc(DateTimeOffset.UtcNow.UtcDateTime, TimeZoneInfo.Utc).DayOfWeek == DayOfWeek.Wednesday) {
 
                 return Redirect("/");
             }
